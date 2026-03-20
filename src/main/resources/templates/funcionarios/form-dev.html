@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Novo Desenvolvedor</title>
+    <link th:href="@{/css/estilo.css}" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="#" class="navbar-brand">Sistema de Funcionários</a>
+    <span class="navbar-subtitle">Gestão de Pessoas</span>
+</nav>
+
+<div class="container">
+
+    <div class="page-header">
+        <h2>Cadastrar Desenvolvedor</h2>
+        <p>Preencha os dados do novo desenvolvedor</p>
+    </div>
+
+    <div class="card form-card">
+        <form th:action="@{/funcionarios/salvar-dev}"
+              th:object="${dev}"
+              method="post">
+
+            <div class="form-group">
+                <label>Nome completo</label>
+                <input type="text" th:field="*{nome}" placeholder="Ex: Ana Lima" required/>
+            </div>
+
+            <div class="form-group">
+                <label>Matrícula</label>
+                <input type="text" th:field="*{matricula}" placeholder="Ex: DEV-001" required/>
+            </div>
+
+            <div class="form-divider"></div>
+
+            <div class="form-group">
+                <label>Nível Salarial (R$)</label>
+                <input type="number" step="0.01" th:field="*{nivelSalario}"
+                       placeholder="Ex: 8500.00" required/>
+            </div>
+
+            <div class="form-group">
+                <label>Linguagem principal</label>
+                <input type="text" th:field="*{linguagem}" placeholder="Ex: Java" required/>
+            </div>
+
+            <div class="form-actions">
+               <button type="submit" class="btn btn-primary">Salvar</button>
+                <a th:href="@{/funcionarios}" class="btn btn-secondary">Cancelar</a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

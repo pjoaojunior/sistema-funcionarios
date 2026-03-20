@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Novo Gerente</title>
+    <link th:href="@{/css/estilo.css}" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="#" class="navbar-brand">Sistema de Funcionários</a>
+    <span class="navbar-subtitle">Gestão de Pessoas</span>
+</nav>
+
+<div class="container">
+
+    <div class="page-header">
+        <h2>Cadastrar Gerente</h2>
+        <p>Preencha os dados do novo gerente</p>
+    </div>
+
+    <div class="card form-card">
+        <form th:action="@{/funcionarios/salvar-gerente}"
+              th:object="${gerente}"
+              method="post">
+
+            <div class="form-group">
+                <label>Nome completo</label>
+                <input type="text" th:field="*{nome}" placeholder="Ex: Marcia Rocha" required/>
+            </div>
+
+            <div class="form-group">
+                <label>Matrícula</label>
+                <input type="text" th:field="*{matricula}" placeholder="Ex: GER-001" required/>
+            </div>
+
+            <div class="form-divider"></div>
+
+            <div class="form-group">
+                <label>Salário Base (R$)</label>
+                <input type="number" step="0.01" th:field="*{salarioBase}"
+                       placeholder="Ex: 12000.00" required/>
+            </div>
+
+            <div class="form-group">
+                <label>Bônus (R$)</label>
+                <input type="number" step="0.01" th:field="*{bonus}"
+                       placeholder="Ex: 3000.00" required/>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Salvar</button>
+                <a th:href="@{/funcionarios}" class="btn btn-secondary">Cancelar</a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

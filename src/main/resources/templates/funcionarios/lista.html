@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Funcionários</title>
+    <link th:href="@{/css/estilo.css}" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="#" class="navbar-brand">Sistema de Funcionários</a>
+    <span class="navbar-subtitle">Gestão de Pessoas</span>
+</nav>
+
+<div class="container">
+
+    <div class="page-header">
+        <h2>Funcionários</h2>
+        <p>Gerencie desenvolvedores e gerentes da empresa</p>
+    </div>
+
+    <!-- Cards de estatísticas -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <span class="stat-label">Total de funcionários</span>
+            <span class="stat-value blue" th:text="${#lists.size(funcionarios)}">0</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Folha de pagamento</span>
+            <span class="stat-value green"
+                  th:text="${'R$ ' + #numbers.formatDecimal(folha, 1, 2)}">R$ 0,00</span>
+        </div>
+    </div>
+
+    <!-- Botões de ação -->
+    <div class="btn-actions">
+        <a th:href="@{/funcionarios/novo-dev}"     class="btn btn-primary">+ Novo Desenvolvedor</a>
+        <a th:href="@{/funcionarios/novo-gerente}" class="btn btn-primary">+ Novo Gerente</a>
+    </div>
+
+    <!-- Tabela -->
+    <div class="card">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Matrícula</th>
+                        <th>Nome</th>
+                        <th>Tipo</th>
+                        <th>Salário</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="f : ${funcionarios}">
+                        <td><span class="td-matricula" th:text="${f.matricula}"></span></td>
+                        <td><span class="td-nome" th:text="${f.nome}"></span></td>
+                        <td>
+                            <span th:if="${f.class.simpleName == 'Desenvolvedor'}" class="badge badge-dev">Desenvolvedor</span>
+                            <span th:if="${f.class.simpleName == 'Gerente'}"       class="badge badge-gerente">Gerente</span>
+                        </td>
+                        <td><span class="td-salario"
+                                  th:text="${'R$ ' + #numbers.formatDecimal(f.calcularSalario(), 1, 2)}"></span></td>
+                        <td>
+                            <a th:href="@{/funcionarios/excluir/{id}(id=${f.id})}"
+                               class="btn btn-danger">Excluir</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="folha-card">
+            <span class="folha-label">Total da Folha de Pagamento</span>
+            <span class="folha-valor"
+                  th:text="${'R$ ' + #numbers.formatDecimal(folha, 1, 2)}"></span>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
